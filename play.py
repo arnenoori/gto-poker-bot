@@ -1,7 +1,7 @@
 import time
 from gamer.prompts import get_system_prompt
 
-from gamer.api import get_sm64_operation, get_poker_operation
+from gamer.api import get_poker_operation
 from gamer.adapter import Adapter
 
 adapters = Adapter()
