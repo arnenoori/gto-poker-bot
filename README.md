@@ -23,6 +23,8 @@ python evaluate.py
 
 On Windows, activate with `env\Scripts\activate`. The last command prints the results below in a few seconds. `--hands` and `--seed` change the match, `--save results.png` draws the chart, and `--verbose` shows how the fixed strategy decides.
 
+Run the tests with `python -m unittest discover tests`.
+
 ## Results
 
 ![Chips won per hand for each pair of agents](media/evaluator.png)
