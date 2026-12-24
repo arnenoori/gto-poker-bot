@@ -56,6 +56,10 @@ def calculate_action(community_cards: List[str], hole_cards: List[str], currentP
             return "check"
   
 
+# How far to call with each hand, from high card to straight flush. These are not the hand ranks:
+# three of a kind already wins often enough to call an all-in, and nothing above it may call less.
+CALL_WEIGHT = (1, 2, 3, 7, 7, 7, 7, 8, 9)
+
 def evaluate_hand_strength(cards: List[str], hole_cards: List[str]) -> float:
     # Convert cards to a format suitable for evaluation
     formatted_cards = [card.split('-') for card in cards]
@@ -64,10 +68,10 @@ def evaluate_hand_strength(cards: List[str], hole_cards: List[str]) -> float:
     rank_values = {'2': 2, '3': 3, '4': 4, '5': 5, '6': 6, '7': 7, '8': 8, '9': 9, '10': 10, 'J': 11, 'Q': 12, 'K': 13, 'A': 14}
     numeric_ranks = [rank_values[str(rank)] for rank in ranks]
 
-    # 1 for a high card up to 9 for a straight flush. Before the flop only the hole card value counts.
+    # Before the flop only the hole card value counts.
     hand_value = 1
     if len(cards) >= 5:
-        hand_value += hand_rank(list(zip(numeric_ranks, suits)))[0]
+        hand_value = CALL_WEIGHT[hand_rank(list(zip(numeric_ranks, suits)))[0]]
 
     hole_card_ranks = [rank_values[card.split('-')[0]] for card in hole_cards]
     hole_card_suits = [card.split('-')[1] for card in hole_cards]

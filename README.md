@@ -24,7 +24,7 @@ Clone the repository
 ```
 git clone https://github.com/arnenoori/gto-poker-bot
 ```
-Create venv (use Python 3.11 or 3.12, TensorFlow 2.16 has no build for newer versions)
+Create venv. TensorFlow 2.16 needs Python 3.11 or 3.12: if you have 3.11, type `python3.11` instead
 ```
 python3.12 -m venv env
 ```
