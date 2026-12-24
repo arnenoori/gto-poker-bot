@@ -1,34 +1,15 @@
-annotated-types==0.6.0
-anyio==4.2.0
-certifi==2024.7.4
-distro==1.9.0
-exceptiongroup==1.2.0
-h11==0.16.0
-httpcore==1.0.9
-httpx==0.26.0
-idna==3.15
-MouseInfo==0.1.3
-openai==1.12.0
-pillow==12.2.0
-PyAutoGUI==0.9.54
-pydantic==2.6.1
-pydantic-core==2.16.2
-PyGetWindow==0.0.9
-PyMsgBox==1.0.9
-pyobjc-core==10.1
-pyobjc-framework-Cocoa==10.1
-pyobjc-framework-Quartz==10.1
-pyperclip==1.8.2
-PyRect==0.2.0
-PyScreeze==0.1.30
-python-dotenv==1.2.2
-pytweening==1.1.0
-rubicon-objc==0.4.7
-sniffio==1.3.0
-tqdm==4.66.3
-typing-extensions==4.9.0
-easyocr
-numpy==1.26.4
-keras==3.13.2
+# Python 3.11 or 3.12. Direct packages only, pip picks the rest.
+
+# Agents, training and evaluation
 tensorflow==2.16.1
-matplotlib==3.5.1
+keras==3.13.2
+numpy==1.26.4
+matplotlib==3.10.0
+
+# Live play (Mac only)
+openai==1.12.0
+httpx==0.26.0  # openai 1.12 breaks with httpx 0.28 and later
+python-dotenv==1.2.2
+pillow==12.2.0
+PyAutoGUI==0.9.54  # brings the Mac-only pyobjc packages, on a Mac only
+easyocr
