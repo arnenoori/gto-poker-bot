@@ -72,7 +72,7 @@ python evaluate.py
 | Fixed strategy against random | +7.3 ± 0.4 | 56.1% ± 0.7% |
 | Trained model against random | +22.5 ± 0.4 | 89.6% ± 0.4% |
 
-Earlier versions of this page, and the course reports, said the fixed strategy won 927 of 1,000 hands. That was a scoring mistake: the script counted each hand it folded as a win.
+Earlier versions of this page, and the CSC 481 report, said the fixed strategy won 927 of 1,000 hands. That was a scoring mistake: the script counted each hand it folded as a win.
 
 ### How it works:
 
