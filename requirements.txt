@@ -10,6 +10,4 @@ matplotlib==3.10.0
 openai==1.12.0
 httpx==0.26.0  # openai 1.12 breaks with httpx 0.28 and later
 python-dotenv==1.2.2
-pillow==12.2.0
 PyAutoGUI==0.9.54  # brings the Mac-only pyobjc packages, on a Mac only
-easyocr

@@ -97,31 +97,6 @@ class PokerEnv:
         self.player_stack -= bet_amount
         self.pot += bet_amount
 
-    def opponent_decision(self):
-        # Simple heuristic: opponent decides based on a combination of randomness and hand strength
-        opponent_strength = self.estimate_hand_strength(self.opponent_hand + self.community_cards)
-        decision = np.random.choice(['fold', 'call', 'raise'], p=[0.2, 0.5, 0.3])  # Placeholder probabilities
-        if opponent_strength < 2:  # Assuming weak hand
-            decision = 'fold' if np.random.random() < 0.5 else 'call'
-        elif opponent_strength >= 6:  # Assuming strong hand
-            decision = 'raise'
-        return decision
-
-    def execute_opponent_action(self, decision):
-        if decision == 'fold':
-            # End the round, player wins the pot
-            self.done = True
-        elif decision == 'call':
-            self.opponent_stack -= self.current_bet
-            self.pot += self.current_bet
-        elif decision == 'raise':
-            # For simplicity, let's set a fixed raise amount
-            raise_amount = BIG_BLIND
-            self.current_bet += raise_amount
-            self.opponent_stack -= self.current_bet
-            self.pot += self.current_bet
-
-
     def raise_bet(self):
         raise_amount = self.player_stack // 10
         self.current_bet += raise_amount
@@ -175,13 +150,6 @@ class DQNAgent:
     def remember(self, state, action, reward, next_state, done):
         """Stores experiences in the replay memory."""
         self.memory.append((state, action, reward, next_state, done))
-
-    def act(self, state):
-        """Returns actions for given state as per current policy."""
-        if np.random.rand() <= self.epsilon:
-            return random.randrange(self.action_size)
-        act_values = self.model.predict(np.array([state]))
-        return np.argmax(act_values[0])
 
     def replay(self, batch_size):
         """Trains the model using randomly sampled experiences from the memory."""
