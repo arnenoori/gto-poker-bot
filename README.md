@@ -2,7 +2,7 @@
 
 ![Cards and chips being dealt](media/cowboy_bebop_poker.gif)
 
-A student project from 2024 that read a poker table from screenshots, chose an action and clicked the button. It also has a small simulator where a hand-written strategy, a small neural network and a random player meet.
+A student project from 2024 that read a poker table from screenshots, chose an action and clicked the button. It also has a small simulator where a hand-written strategy, a small neural network and a random player meet. In fair matches, a player that always calls beats our strategy.
 
 ![The bot playing on 247freepoker.com, with its log on the left](media/demo.gif)
 
@@ -39,9 +39,9 @@ Each pair played 20,000 hands of heads-up limit hold'em with blinds of 10 and 20
 
 **The old result was wrong.** This page and our CSC 481 report said that the fixed strategy won 927 of 1,000 hands. The script let all three agents play the same seat and counted each hand the fixed strategy folded as a win for it.
 
-**The trained model never saw a card.** Its input was 56 zeros in every hand, so it learned one answer: call. Its training opponent never acted either, so there was no real self-play.
+**The trained model never saw a card.** Its input was 56 zeros in every hand, so it learned one answer: call. Its training opponent never acted, so there was no real self-play.
 
-So the simulator shows that always calling beats both other agents. The fixed strategy gives up too many hands before the flop, sometimes when checking is free. It still loses 1.6 chips per hand if those free folds are turned into checks. None of the agents plays game theory optimal (GTO) poker. The name is what we were aiming for.
+So the simulator shows that always calling beats both other agents. The fixed strategy gives up too many hands before the flop, often when checking is free. With those free folds turned into checks, it still loses 1.6 chips per hand to the trained model. None of the agents plays game theory optimal (GTO) poker. The name is what we were aiming for.
 
 ## The agents
 
@@ -62,7 +62,7 @@ An early version found the buttons by reading their text, as in this picture. Th
 ## Next steps
 
 - Give the network its cards, the pot and the stacks, let the training opponent act, and train it again.
-- Train in batches. One training step takes about 5 seconds today because it handles one hand state at a time.
+- Train in batches. One training step takes about 5 seconds today because it feeds the network one example at a time.
 
 ## Credits
 
@@ -70,4 +70,4 @@ Made by Arne Noori, Ido Pesok and Wes Convery for CSC 481 (Knowledge Based Syste
 
 Screen control is based on [self-operating-computer](https://github.com/OthersideAI/self-operating-computer) by HyperWriteAI.
 
-The [CSC 481 report](report/GTOPokerFinalProjectReport481.pdf), the [CSC 487 report](report/GTOPokerFinalProjectReport487.pdf) and the [slides](report/final_presentation.pdf) are as we handed them in. The CSC 481 report still contains the old result.
+The [CSC 481 report](report/GTOPokerFinalProjectReport481.pdf), the [CSC 487 report](report/GTOPokerFinalProjectReport487.pdf) and the [slides](report/final_presentation.pdf) are as we handed them in. The CSC 481 report still contains the old result, and both reports describe self-play that did not really happen.
