@@ -1,5 +1,7 @@
 from typing import List
 
+from hand_rank import hand_rank
+
 def calculate_action(community_cards: List[str], hole_cards: List[str], currentPotValue: int, raiseAmounts: List[int]) -> str:
     # Combine community cards and hole cards
     all_cards = community_cards + hole_cards
@@ -62,29 +64,10 @@ def evaluate_hand_strength(cards: List[str], hole_cards: List[str]) -> float:
     rank_values = {'2': 2, '3': 3, '4': 4, '5': 5, '6': 6, '7': 7, '8': 8, '9': 9, '10': 10, 'J': 11, 'Q': 12, 'K': 13, 'A': 14}
     numeric_ranks = [rank_values[str(rank)] for rank in ranks]
 
-    # Sort the numeric ranks in ascending order
-    sorted_ranks = sorted(numeric_ranks)
-
-    # Calculate the value of the hand based on the current heuristics
-    hand_value = 0
-    if is_flush(suits) and is_straight(sorted_ranks):
-        hand_value = 9
-    elif is_four_of_a_kind(sorted_ranks):
-        hand_value = 8
-    elif is_full_house(sorted_ranks):
-        hand_value = 7
-    elif is_flush(suits):
-        hand_value = 6
-    elif is_straight(sorted_ranks):
-        hand_value = 5
-    elif is_three_of_a_kind(sorted_ranks):
-        hand_value = 4
-    elif is_two_pair(sorted_ranks):
-        hand_value = 3
-    elif is_one_pair(sorted_ranks):
-        hand_value = 2
-    else:
-        hand_value = 1
+    # 1 for a high card up to 9 for a straight flush. Before the flop only the hole card value counts.
+    hand_value = 1
+    if len(cards) >= 5:
+        hand_value += hand_rank(list(zip(numeric_ranks, suits)))[0]
 
     hole_card_ranks = [rank_values[card.split('-')[0]] for card in hole_cards]
     hole_card_suits = [card.split('-')[1] for card in hole_cards]
@@ -126,60 +109,3 @@ def evaluate_hand_strength(cards: List[str], hole_cards: List[str]) -> float:
     total_hand_strength = hand_value + hole_card_value
 
     return total_hand_strength
-
-from itertools import combinations
-
-def is_flush(suits: List[str]) -> bool:
-    for hand in combinations(suits, 5):
-        if len(set(hand)) == 1:
-            return True
-    return False
-
-def is_straight(sorted_ranks: List[int]) -> bool:
-    for hand in combinations(sorted_ranks, 5):
-        if hand == tuple(range(min(hand), max(hand) + 1)):
-            return True
-    return False
-
-def is_four_of_a_kind(ranks: List[int]) -> bool:
-    for hand in combinations(ranks, 5):
-        for rank in hand:
-            if hand.count(rank) == 4:
-                return True
-    return False
-
-def is_full_house(ranks: List[int]) -> bool:
-    for hand in combinations(ranks, 5):
-        if is_three_of_a_kind(hand) and is_one_pair(hand):
-            return True
-    return False
-
-def is_three_of_a_kind(ranks: List[int]) -> bool:
-    for hand in combinations(ranks, 5):
-        for rank in hand:
-            if hand.count(rank) == 3:
-                return True
-    return False
-
-def is_two_pair(ranks: List[int]) -> bool:
-    for hand in combinations(ranks, 5):
-        pair_count = 0
-        seen_ranks = []
-        for rank in hand:
-            if rank in seen_ranks:
-                continue
-            if hand.count(rank) == 2:
-                pair_count += 1
-            seen_ranks.append(rank)
-        if pair_count == 2:
-            return True
-    return False
-
-def is_one_pair(ranks: List[int]) -> bool:
-    for hand in combinations(ranks, 5):
-        seen_ranks = []
-        for rank in hand:
-            if rank in seen_ranks:
-                return True
-            seen_ranks.append(rank)
-    return False
