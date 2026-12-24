@@ -45,9 +45,9 @@ def save_chart(matches, path):
     ax.barh(rows, [m.chips for _, _, m in matches], xerr=[m.chips_error for _, _, m in matches],
             height=0.5, color="#2a6fbb", ecolor="#222222", capsize=4)
     ax.axvline(0, color="#222222", linewidth=1)
-    ax.set_yticks(rows, [f"{a} against {b.lower()}" for a, b, _ in matches])
+    ax.set_yticks(rows, [f"{a}\nagainst {b.lower()}" for a, b, _ in matches])
     ax.invert_yaxis()
-    ax.margins(x=0.22)
+    ax.margins(x=0.3)
     for row, (_, _, m) in enumerate(matches):
         left = m.chips < 0
         edge = m.chips - m.chips_error if left else m.chips + m.chips_error
