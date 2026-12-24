@@ -1,12 +1,11 @@
 import random
 
+
 class RandomAgent:
-    def __init__(self, action_size):
-        self.action_size = action_size
+    """Picks fold, call or raise with equal chance and never looks at its cards."""
 
-    def act(self, community_cards, player_hand, pot, current_bet):
-        return random.randint(0, self.action_size - 1)
+    def __init__(self, seed=None):
+        self.rng = random.Random(seed)
 
-def calculate_action(agent, community_cards, player_hand, pot, current_bet):
-    action_idx = agent.act(community_cards, player_hand, pot, current_bet)
-    return ['fold', 'call', 'raise'][action_idx]
+    def act(self, view):
+        return self.rng.choice(["fold", "call", "raise"])

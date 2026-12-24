@@ -57,23 +57,22 @@ python play.py
 
 ### Results
 
-You can test the performance of the 3 different agents playing each other by running:
+Play the three agents against each other, one agent per seat:
 ```
 python evaluate.py
 ```
 
 ![Results](media/evaluator.png)
 
-**Results after 1000 hands:**
+20,000 hands per pair of heads-up limit hold'em with blinds of 10 and 20. Every deal is played twice with the seats swapped. The ranges are 95%.
 
-DQN Agent Wins: 51
+| Match | Chips per hand for the first agent | Hands won by the first agent |
+|---|---|---|
+| Fixed strategy against trained model | -5.2 ± 0.2 | 30.7% ± 0.5% |
+| Fixed strategy against random | +7.3 ± 0.4 | 56.1% ± 0.7% |
+| Trained model against random | +22.5 ± 0.4 | 89.6% ± 0.4% |
 
-Fixed Model Wins: 927
-
-Random Model Wins: 6
-
-Ties: 16
-
+Earlier versions of this page, and the course reports, said the fixed strategy won 927 of 1,000 hands. That was a scoring mistake: the script counted each hand it folded as a win.
 
 ### How it works:
 

@@ -203,7 +203,7 @@ class DQNAgent:
     def act(self, state, eval_mode=False):
         if not eval_mode and np.random.rand() <= self.epsilon:
             return random.randrange(self.action_size)
-        act_values = self.model.predict(np.array([state]))
+        act_values = self.model.predict(np.array([state]), verbose=0)
         return np.argmax(act_values[0])
     
 def play_game(env, agent):
