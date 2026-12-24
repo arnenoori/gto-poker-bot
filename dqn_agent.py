@@ -1,9 +1,11 @@
 import numpy as np
 import random
-from collections import Counter, deque
+from collections import deque
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Dense, Input
 from tensorflow.keras.optimizers import Adam
+
+from hand_rank import hand_rank
 
 # Constants
 NUM_CARDS = 52
@@ -144,46 +146,9 @@ class PokerEnv:
             return 0  # Draw case
     
     def calculate_hand_score(self, cards):
-            ranks = [card % 13 for card in cards]
-            suits = [card // 13 for card in cards]
-            rank_counts = Counter(ranks)
-            suit_counts = Counter(suits)
+        """Rank card indices so that the higher score wins and equal scores split."""
+        return hand_rank([(card % 13 + 2, card // 13) for card in cards])
 
-            # Hand ranking scores, higher is better
-            score = 0
-            is_flush = max(suit_counts.values()) >= 5
-            is_straight = self.is_straight(ranks)
-
-            if is_flush and is_straight:
-                score = 8  # Straight flush
-            elif 4 in rank_counts.values():
-                score = 7  # Four of a kind
-            elif sorted(rank_counts.values()) == [2, 3]:
-                score = 6  # Full house
-            elif is_flush:
-                score = 5  # Flush
-            elif is_straight:
-                score = 4  # Straight
-            elif 3 in rank_counts.values():
-                score = 3  # Three of a kind
-            elif len([x for x in rank_counts.values() if x == 2]) == 2:
-                score = 2  # Two pair
-            elif 2 in rank_counts.values():
-                score = 1  # One pair
-
-            return score
-
-    def is_straight(self, ranks):
-        """Check if the hand contains a straight."""
-        unique_ranks = set(ranks)
-        for i in range(max(ranks) - 4):
-            if all(j in unique_ranks for j in range(i, i + 5)):
-                return True
-        # Special case for Ace-low straight
-        if set([0, 1, 2, 3, 12]).issubset(unique_ranks):
-            return True
-        return False
-    
 # Define the Deep Q-Network
 class DQNAgent:
     def __init__(self, state_size, action_size):
